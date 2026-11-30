@@ -17,22 +17,23 @@
 
 package org.apache.commons.beanutils.locale.converters;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
+
 import java.util.Locale;
 
 import org.apache.commons.beanutils.ConversionException;
+import org.junit.jupiter.api.Test;
 
 /**
  * Tests that {@link DecimalLocaleConverter} fully consumes its input and rejects trailing, unparsed characters.
  */
 public class DecimalLocaleConverterTest extends BaseLocaleConverterTest {
 
-    public DecimalLocaleConverterTest(final String name) {
-        super(name);
-    }
-
     /**
      * A grouped number is still parsed in full.
      */
+    @Test
     public void testParseAcceptsGroupedNumber() {
         final IntegerLocaleConverter converter = new IntegerLocaleConverter(Locale.US);
         assertEquals(Integer.valueOf(1234), converter.convert("1,234"));
@@ -41,6 +42,7 @@ public class DecimalLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Trailing characters left after a partial parse are rejected.
      */
+    @Test
     public void testParseRejectsTrailingCharacters() {
         final IntegerLocaleConverter converter = new IntegerLocaleConverter(Locale.US);
         try {
@@ -54,6 +56,7 @@ public class DecimalLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * A numeric prefix followed by an expression is rejected.
      */
+    @Test
     public void testParseRejectsTrailingExpression() {
         final IntegerLocaleConverter converter = new IntegerLocaleConverter(Locale.US);
         try {

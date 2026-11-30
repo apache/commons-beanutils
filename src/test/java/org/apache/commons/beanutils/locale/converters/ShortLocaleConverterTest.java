@@ -17,6 +17,9 @@
 
 package org.apache.commons.beanutils.locale.converters;
 
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 /**
  * Test Case for the ShortLocaleConverter class.
  *
@@ -24,29 +27,15 @@ package org.apache.commons.beanutils.locale.converters;
 
 public class ShortLocaleConverterTest extends BaseLocaleConverterTest {
 
-    public ShortLocaleConverterTest(final String name) {
-        super(name);
-    }
-
     /**
      * Set up instance variables required by this test case.
      */
-    @Override
+    @BeforeEach
     public void setUp() throws Exception {
-
-        super.setUp();
 
         defaultValue  = Short.valueOf("999");
         expectedValue = Short.valueOf(expectedIntegerValue);
 
-    }
-
-    /**
-     * Tear down instance variables required by this test case.
-     */
-    @Override
-    public void tearDown() {
-        super.tearDown();
     }
 
     /**
@@ -55,6 +44,7 @@ public class ShortLocaleConverterTest extends BaseLocaleConverterTest {
      * Uses the default locale, no default value
      *
      */
+    @Test
     public void testConstructor_2() {
 
         converter = new ShortLocaleConverter();
@@ -73,6 +63,7 @@ public class ShortLocaleConverterTest extends BaseLocaleConverterTest {
      * Uses the default locale, no default value
      *
      */
+    @Test
     public void testConstructor_3() {
 
         converter = new ShortLocaleConverter(true);
@@ -88,6 +79,7 @@ public class ShortLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale) constructor
      */
+    @Test
     public void testConstructor_4() {
 
         converter = new ShortLocaleConverter(localizedLocale);
@@ -103,6 +95,7 @@ public class ShortLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, locPattern) constructor
      */
+    @Test
     public void testConstructor_5() {
 
         converter = new ShortLocaleConverter(localizedLocale, true);
@@ -118,6 +111,7 @@ public class ShortLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, pattern) constructor
      */
+    @Test
     public void testConstructor_6() {
 
         converter = new ShortLocaleConverter(localizedLocale, defaultIntegerPattern);
@@ -133,6 +127,7 @@ public class ShortLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, pattern, locPattern) constructor
      */
+    @Test
     public void testConstructor_7() {
 
         converter = new ShortLocaleConverter(localizedLocale, localizedIntegerPattern, true);
@@ -148,6 +143,7 @@ public class ShortLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue) constructor
      */
+    @Test
     public void testConstructor_8() {
 
         converter = new ShortLocaleConverter(defaultValue);
@@ -163,6 +159,7 @@ public class ShortLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue, locPattern) constructor
      */
+    @Test
     public void testConstructor_9() {
 
         converter = new ShortLocaleConverter(defaultValue, true);
@@ -178,6 +175,7 @@ public class ShortLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue, locale, pattern, localizedPattern) constructor
      */
+    @Test
     public void testConstructorMain() {
 
         converter = new ShortLocaleConverter(defaultValue,

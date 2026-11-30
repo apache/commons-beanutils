@@ -17,11 +17,14 @@
 
 package org.apache.commons.beanutils.locale.converters;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.text.DecimalFormat;
 
 import org.apache.commons.beanutils.ConversionException;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test Case for the LongLocaleConverter class.
@@ -30,29 +33,15 @@ import org.apache.commons.beanutils.ConversionException;
 
 public class LongLocaleConverterTest extends BaseLocaleConverterTest {
 
-    public LongLocaleConverterTest(final String name) {
-        super(name);
-    }
-
     /**
      * Set up instance variables required by this test case.
      */
-    @Override
+    @BeforeEach
     public void setUp() throws Exception {
-
-        super.setUp();
 
         defaultValue  = Long.valueOf("999");
         expectedValue = Long.valueOf(expectedIntegerValue);
 
-    }
-
-    /**
-     * Tear down instance variables required by this test case.
-     */
-    @Override
-    public void tearDown() {
-        super.tearDown();
     }
 
     /**
@@ -61,6 +50,7 @@ public class LongLocaleConverterTest extends BaseLocaleConverterTest {
      * Uses the default locale, no default value
      *
      */
+    @Test
     public void testConstructor_2() {
 
         converter = new LongLocaleConverter();
@@ -79,6 +69,7 @@ public class LongLocaleConverterTest extends BaseLocaleConverterTest {
      * Uses the default locale, no default value
      *
      */
+    @Test
     public void testConstructor_3() {
 
         converter = new LongLocaleConverter(true);
@@ -94,6 +85,7 @@ public class LongLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale) constructor
      */
+    @Test
     public void testConstructor_4() {
 
         converter = new LongLocaleConverter(localizedLocale);
@@ -109,6 +101,7 @@ public class LongLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, locPattern) constructor
      */
+    @Test
     public void testConstructor_5() {
 
         converter = new LongLocaleConverter(localizedLocale, true);
@@ -124,6 +117,7 @@ public class LongLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, pattern) constructor
      */
+    @Test
     public void testConstructor_6() {
 
         converter = new LongLocaleConverter(localizedLocale, defaultIntegerPattern);
@@ -139,6 +133,7 @@ public class LongLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, pattern, locPattern) constructor
      */
+    @Test
     public void testConstructor_7() {
 
         converter = new LongLocaleConverter(localizedLocale, localizedIntegerPattern, true);
@@ -154,6 +149,7 @@ public class LongLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue) constructor
      */
+    @Test
     public void testConstructor_8() {
 
         converter = new LongLocaleConverter(defaultValue);
@@ -169,6 +165,7 @@ public class LongLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue, locPattern) constructor
      */
+    @Test
     public void testConstructor_9() {
 
         converter = new LongLocaleConverter(defaultValue, true);
@@ -184,6 +181,7 @@ public class LongLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue, locale, pattern, localizedPattern) constructor
      */
+    @Test
     public void testConstructorMain() {
 
         converter = new LongLocaleConverter(defaultValue,
@@ -234,6 +232,7 @@ public class LongLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Long limits
      */
+    @Test
     public void testLongLimits() {
         converter = new LongLocaleConverter();
         final DecimalFormat fmt = new DecimalFormat("#");

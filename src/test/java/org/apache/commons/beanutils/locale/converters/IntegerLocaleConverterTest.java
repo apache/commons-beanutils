@@ -17,6 +17,11 @@
 
 package org.apache.commons.beanutils.locale.converters;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 /**
  * Test Case for the IntegerLocaleConverter class.
  *
@@ -24,17 +29,11 @@ package org.apache.commons.beanutils.locale.converters;
 
 public class IntegerLocaleConverterTest extends BaseLocaleConverterTest {
 
-    public IntegerLocaleConverterTest(final String name) {
-        super(name);
-    }
-
     /**
      * Set up instance variables required by this test case.
      */
-    @Override
+    @BeforeEach
     public void setUp() throws Exception {
-
-        super.setUp();
 
         defaultValue  = Integer.valueOf("999");
         expectedValue = Integer.valueOf(expectedIntegerValue);
@@ -47,6 +46,7 @@ public class IntegerLocaleConverterTest extends BaseLocaleConverterTest {
      * Uses the default locale, no default value
      *
      */
+    @Test
     public void testConstructor_2() {
 
         converter = new IntegerLocaleConverter();
@@ -65,6 +65,7 @@ public class IntegerLocaleConverterTest extends BaseLocaleConverterTest {
      * Uses the default locale, no default value
      *
      */
+    @Test
     public void testConstructor_3() {
 
         converter = new IntegerLocaleConverter(true);
@@ -80,6 +81,7 @@ public class IntegerLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale) constructor
      */
+    @Test
     public void testConstructor_4() {
 
         converter = new IntegerLocaleConverter(localizedLocale);
@@ -95,6 +97,7 @@ public class IntegerLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, locPattern) constructor
      */
+    @Test
     public void testConstructor_5() {
 
         converter = new IntegerLocaleConverter(localizedLocale, true);
@@ -110,6 +113,7 @@ public class IntegerLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, pattern) constructor
      */
+    @Test
     public void testConstructor_6() {
 
         converter = new IntegerLocaleConverter(localizedLocale, defaultIntegerPattern);
@@ -125,6 +129,7 @@ public class IntegerLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, pattern, locPattern) constructor
      */
+    @Test
     public void testConstructor_7() {
 
         converter = new IntegerLocaleConverter(localizedLocale, localizedIntegerPattern, true);
@@ -140,6 +145,7 @@ public class IntegerLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue) constructor
      */
+    @Test
     public void testConstructor_8() {
 
         converter = new IntegerLocaleConverter(defaultValue);
@@ -155,6 +161,7 @@ public class IntegerLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue, locPattern) constructor
      */
+    @Test
     public void testConstructor_9() {
 
         converter = new IntegerLocaleConverter(defaultValue, true);
@@ -170,6 +177,7 @@ public class IntegerLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue, locale, pattern, localizedPattern) constructor
      */
+    @Test
     public void testConstructorMain() {
 
         converter = new IntegerLocaleConverter(defaultValue,
@@ -220,24 +228,26 @@ public class IntegerLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converting a number
      */
+    @Test
     public void testNumber() {
 
         converter = new IntegerLocaleConverter(localizedLocale);
 
         final Integer value = Integer.valueOf(1234);
-        assertEquals("Convert Integer", value, converter.convert(value));
-        assertEquals("Convert Long",    value, converter.convert(Long.valueOf(value.intValue())));
+        assertEquals(value, converter.convert(value), "Convert Integer");
+        assertEquals(value, converter.convert(Long.valueOf(value.intValue())), "Convert Long");
     }
 
     /**
      * Tests whether a conversion to a primitive type can be performed.
      */
+    @Test
     public void testToPrimitiveType() {
         converter = new IntegerLocaleConverter();
         final int value = 20131028;
         final Class<Integer> target = Integer.TYPE;
         final int result = converter.convert(target, (Object) Integer.toString(value));
-        assertEquals("Wrong result", value, result);
+        assertEquals(value, result, "Wrong result");
     }
 }
 

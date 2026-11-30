@@ -17,6 +17,12 @@
 
 package org.apache.commons.beanutils.locale;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
+
 import java.lang.ref.ReferenceQueue;
 import java.lang.ref.WeakReference;
 import java.util.Locale;
@@ -30,8 +36,7 @@ import org.apache.commons.beanutils.ConvertUtils;
 import org.apache.commons.beanutils.PrimitiveBean;
 import org.apache.commons.beanutils.locale.converters.LongLocaleConverter;
 import org.apache.commons.logging.LogFactory;
-
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 
 /**
  * <p>
@@ -41,7 +46,8 @@ import junit.framework.TestCase;
  *
  */
 
-public class LocaleBeanificationTest extends TestCase {
+@IsolatedLocaleBeanUtils
+public class LocaleBeanificationTest {
 
     class Signal {
         private Exception e;
@@ -101,34 +107,8 @@ public class LocaleBeanificationTest extends TestCase {
     /** Maximum number of iterations before our test fails */
     public static final int MAX_GC_ITERATIONS = 50;
 
-    /**
-     * Construct a new instance of this test case.
-     *
-     * @param name Name of the test case
-     */
-    public LocaleBeanificationTest(final String name) {
-        super(name);
-    }
-
-    /**
-     * Set up instance variables required by this test case.
-     */
-    @Override
-    public void setUp() {
-
-        LocaleConvertUtils.deregister();
-
-    }
-
-    /**
-     * Tear down instance variables required by this test case.
-     */
-    @Override
-    public void tearDown() {
-        // No action required
-    }
-
     /** Tests whether different threads can set beanutils instances correctly */
+    @Test
     public void testBeanUtilsBeanSetInstance() throws Exception {
 
         class SetInstanceTesterThread extends Thread {
@@ -164,17 +144,18 @@ public class LocaleBeanificationTest extends TestCase {
         thread.setContextClassLoader(new TestClassLoader());
 
         LocaleBeanUtilsBean.setInstance(beanOne);
-        assertEquals("Start thread gets right instance", beanOne, LocaleBeanUtilsBean.getLocaleBeanUtilsInstance());
+        assertEquals(beanOne, LocaleBeanUtilsBean.getLocaleBeanUtilsInstance(), "Start thread gets right instance");
 
         thread.start();
         thread.join();
 
-        assertEquals("Signal not set by test thread", 21, signal.getSignal());
-        assertEquals("Second thread preserves value", beanOne, LocaleBeanUtilsBean.getLocaleBeanUtilsInstance());
-        assertEquals("Second thread gets value it set", beanTwo, signal.getBean());
+        assertEquals(21, signal.getSignal(), "Signal not set by test thread");
+        assertEquals(beanOne, LocaleBeanUtilsBean.getLocaleBeanUtilsInstance(), "Second thread preserves value");
+        assertEquals(beanTwo, signal.getBean(), "Second thread gets value it set");
     }
 
     /** Tests whether calls are independent for different classloaders */
+    @Test
     public void testContextClassloaderIndependence() throws Exception {
 
         class TestIndependenceThread extends Thread {
@@ -214,8 +195,8 @@ public class LocaleBeanificationTest extends TestCase {
         }
 
         final PrimitiveBean bean = new PrimitiveBean();
-        LocaleBeanUtils.setProperty(bean, "int", new Integer(1));
-        assertEquals("Wrong property value (1)", 1, bean.getInt());
+        LocaleBeanUtils.setProperty(bean, "int", Integer.valueOf(1));
+        assertEquals(1, bean.getInt(), "Wrong property value (1)");
 
         LocaleConvertUtils.register(new LocaleConverter() {
                                 @Override
@@ -228,7 +209,7 @@ public class LocaleBeanificationTest extends TestCase {
                                 }
                                     }, Integer.TYPE, Locale.getDefault());
         LocaleBeanUtils.setProperty(bean, "int", "1");
-        assertEquals("Wrong property value(2)", 5, bean.getInt());
+        assertEquals(5, bean.getInt(), "Wrong property value(2)");
 
         final Signal signal = new Signal();
         signal.setSignal(1);
@@ -238,9 +219,9 @@ public class LocaleBeanificationTest extends TestCase {
         thread.start();
         thread.join();
 
-        assertNull("Exception thrown by test thread:" + signal.getException(), signal.getException());
-        assertEquals("Signal not set by test thread", 3, signal.getSignal());
-        assertEquals("Wrong property value(3)", 9, bean.getInt());
+        assertNull(signal.getException(), "Exception thrown by test thread:" + signal.getException());
+        assertEquals(3, signal.getSignal(), "Signal not set by test thread");
+        assertEquals(9, bean.getInt(), "Wrong property value(3)");
 
     }
 
@@ -248,6 +229,7 @@ public class LocaleBeanificationTest extends TestCase {
      * Tests whether difference instances are loaded by different
      * context classloaders.
      */
+    @Test
     public void testContextClassLoaderLocal() throws Exception {
 
         class CCLLTesterThread extends Thread {
@@ -262,7 +244,7 @@ public class LocaleBeanificationTest extends TestCase {
 
             @Override
             public void run() {
-                ccll.set(new Integer(1789));
+                ccll.set(Integer.valueOf(1789));
                 signal.setSignal(2);
                 signal.setMarkerObject(ccll.get());
             }
@@ -275,7 +257,7 @@ public class LocaleBeanificationTest extends TestCase {
 
         final ContextClassLoaderLocal<Integer> ccll = new ContextClassLoaderLocal<>();
         ccll.set(1776);
-        assertEquals("Start thread sets value", new Integer(1776), ccll.get());
+        assertEquals(Integer.valueOf(1776), ccll.get(), "Start thread sets value");
 
         final Signal signal = new Signal();
         signal.setSignal(1);
@@ -286,25 +268,27 @@ public class LocaleBeanificationTest extends TestCase {
         thread.start();
         thread.join();
 
-        assertEquals("Signal not set by test thread", 2, signal.getSignal());
-        assertEquals("Second thread preserves value", new Integer(1776), ccll.get());
-        assertEquals("Second thread gets value it set", new Integer(1789), signal.getMarkerObject());
+        assertEquals(2, signal.getSignal(), "Signal not set by test thread");
+        assertEquals(Integer.valueOf(1776), ccll.get(), "Second thread preserves value");
+        assertEquals(Integer.valueOf(1789), signal.getMarkerObject(), "Second thread gets value it set");
     }
 
     /** Tests whether the unset method works*/
+    @Test
     public void testContextClassLoaderUnset() throws Exception {
         final LocaleBeanUtilsBean beanOne = new LocaleBeanUtilsBean();
         final ContextClassLoaderLocal<LocaleBeanUtilsBean> ccll = new ContextClassLoaderLocal<>();
         ccll.set(beanOne);
-        assertEquals("Start thread gets right instance", beanOne, ccll.get());
+        assertEquals(beanOne, ccll.get(), "Start thread gets right instance");
         ccll.unset();
-        assertTrue("Unset works", !beanOne.equals(ccll.get()));
+        assertTrue(!beanOne.equals(ccll.get()), "Unset works");
     }
 
     /**
      * Tests whether difference instances are loaded by different
      * context classloaders.
      */
+    @Test
     public void testGetByContextClassLoader() throws Exception {
 
         class GetBeanUtilsBeanThread extends Thread {
@@ -337,24 +321,21 @@ public class LocaleBeanificationTest extends TestCase {
         thread.start();
         thread.join();
 
-        assertEquals("Signal not set by test thread", 2, signal.getSignal());
-        assertTrue(
-                    "Different LocaleBeanUtilsBean instances per context classloader",
-                    BeanUtilsBean.getInstance() != signal.getBean());
-        assertTrue(
-                    "Different LocaleConvertUtilsBean instances per context classloader",
-                    LocaleConvertUtilsBean.getInstance() != signal.getConvertUtils());
+        assertEquals(2, signal.getSignal(), "Signal not set by test thread");
+        assertTrue(BeanUtilsBean.getInstance() != signal.getBean(), "Different LocaleBeanUtilsBean instances per context classloader");
+        assertTrue(LocaleConvertUtilsBean.getInstance() != signal.getConvertUtils(), "Different LocaleConvertUtilsBean instances per context classloader");
     }
 
     /**
      * Test registering a locale-aware converter with the standard ConvertUtils.
      */
+    @Test
     public void testLocaleAwareConverterInConvertUtils() throws Exception {
         try {
             // first use the default non-locale-aware converter
             try {
                 final Long data = (Long) ConvertUtils.convert("777", Long.class);
-                assertEquals("Standard format long converted ok", 777, data.longValue());
+                assertEquals(777, data.longValue(), "Standard format long converted ok");
             }
             catch(final ConversionException ex) {
                 fail("Unable to convert non-locale-aware number 777");
@@ -366,7 +347,7 @@ public class LocaleBeanificationTest extends TestCase {
                 // Long converter is set up to return a default value of
                 // zero on error.
                 final Long data = (Long) ConvertUtils.convert("1.000.000", Long.class);
-                assertEquals("Standard format behaved as expected", 0, data.longValue());
+                assertEquals(0, data.longValue(), "Standard format behaved as expected");
             }
             catch(final ConversionException ex) {
                 fail("Unexpected exception from standard Long converter.");
@@ -383,7 +364,7 @@ public class LocaleBeanificationTest extends TestCase {
                 ConvertUtils.register(longLocaleConverter, Long.class);
 
                 final Long data = (Long) ConvertUtils.convert("1.000.000", Long.class);
-                assertEquals("German-format long converted ok", 1000000, data.longValue());
+                assertEquals(1000000, data.longValue(), "German-format long converted ok");
             } catch(final ConversionException ex) {
                 fail("Unable to convert german-format number");
             }
@@ -393,6 +374,7 @@ public class LocaleBeanificationTest extends TestCase {
     }
 
     /** Tests whether classloaders and beans are released from memory */
+    @Test
     public void testMemoryLeak() throws Exception {
         // many thanks to Juozas Baliuka for suggesting this methodology
         TestClassLoader loader = new TestClassLoader();
@@ -430,9 +412,9 @@ public class LocaleBeanificationTest extends TestCase {
         final WeakReference<LocaleBeanUtilsBean> beanUtilsReference = new WeakReference<>(thread.beanUtils);
         final WeakReference<LocaleConvertUtilsBean> convertUtilsReference = new WeakReference<>(thread.convertUtils);
 
-        assertNotNull("Weak reference released early (1)", loaderReference.get());
-        assertNotNull("Weak reference released early (2)", beanUtilsReference.get());
-        assertNotNull("Weak reference released early (4)", convertUtilsReference.get());
+        assertNotNull(loaderReference.get(), "Weak reference released early (1)");
+        assertNotNull(beanUtilsReference.get(), "Weak reference released early (2)");
+        assertNotNull(convertUtilsReference.get(), "Weak reference released early (4)");
 
         // dereference strong references
         loader = null;
@@ -462,22 +444,23 @@ public class LocaleBeanificationTest extends TestCase {
     }
 
     /** Tests whether classloaders and beans are released from memory by the map used by beanutils */
+    @Test
     public void testMemoryLeak2() throws Exception {
         // tests when the map used by beanutils has the right behavior
         // many thanks to Juozas Baliuka for suggesting this methodology
         TestClassLoader loader = new TestClassLoader();
         final ReferenceQueue<Object> queue = new ReferenceQueue<>();
         final WeakReference<ClassLoader> loaderReference = new WeakReference<>(loader, queue);
-        Integer test = new Integer(1);
+        Object test = new Object();
 
-        final WeakReference<Integer> testReference = new WeakReference<>(test, queue);
+        final WeakReference<Object> testReference = new WeakReference<>(test, queue);
         //Map map = new ReferenceMap(ReferenceMap.WEAK, ReferenceMap.HARD, true);
-        final Map<TestClassLoader, Integer> map = new WeakHashMap<>();
+        final Map<TestClassLoader, Object> map = new WeakHashMap<>();
         map.put(loader, test);
 
-        assertEquals("In map", test, map.get(loader));
-        assertNotNull("Weak reference released early (1)", loaderReference.get());
-        assertNotNull("Weak reference released early (2)", testReference.get());
+        assertEquals(test, map.get(loader), "In map");
+        assertNotNull(loaderReference.get(), "Weak reference released early (1)");
+        assertNotNull(testReference.get(), "Weak reference released early (2)");
 
         // dereference strong references
         loader = null;
@@ -505,6 +488,7 @@ public class LocaleBeanificationTest extends TestCase {
     }
 
     /** Test of the methodology we'll use for some of the later tests */
+    @Test
     public void testMemoryTestMethodology() throws Exception {
         // test methodology
         // many thanks to Juozas Baliuka for suggesting this method
@@ -513,7 +497,7 @@ public class LocaleBeanificationTest extends TestCase {
         final WeakReference<ClassLoader> reference = new WeakReference<>(loader);
         Class<?> myClass = loader.loadClass("org.apache.commons.beanutils.BetaBean");
 
-        assertNotNull("Weak reference released early", reference.get());
+        assertNotNull(reference.get(), "Weak reference released early");
 
         // dereference class loader and class:
         loader = null;

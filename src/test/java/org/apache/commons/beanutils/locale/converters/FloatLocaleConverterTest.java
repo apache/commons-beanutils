@@ -17,11 +17,16 @@
 
 package org.apache.commons.beanutils.locale.converters;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
+
 import java.text.DecimalFormat;
 import java.util.Locale;
 
 import org.apache.commons.beanutils.ConversionException;
 import org.apache.commons.beanutils.locale.LocaleConvertUtils;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test Case for the FloatLocaleConverter class.
@@ -30,29 +35,15 @@ import org.apache.commons.beanutils.locale.LocaleConvertUtils;
 
 public class FloatLocaleConverterTest extends BaseLocaleConverterTest {
 
-    public FloatLocaleConverterTest(final String name) {
-        super(name);
-    }
-
     /**
      * Set up instance variables required by this test case.
      */
-    @Override
+    @BeforeEach
     public void setUp() throws Exception {
-
-        super.setUp();
 
         defaultValue  = Float.valueOf("9.99");
         expectedValue = Float.valueOf(expectedDecimalValue);
 
-    }
-
-    /**
-     * Tear down instance variables required by this test case.
-     */
-    @Override
-    public void tearDown() {
-        super.tearDown();
     }
 
     /**
@@ -61,6 +52,7 @@ public class FloatLocaleConverterTest extends BaseLocaleConverterTest {
      * Uses the default locale, no default value
      *
      */
+    @Test
     public void testConstructor_2() {
 
         converter = new FloatLocaleConverter();
@@ -79,6 +71,7 @@ public class FloatLocaleConverterTest extends BaseLocaleConverterTest {
      * Uses the default locale, no default value
      *
      */
+    @Test
     public void testConstructor_3() {
 
         converter = new FloatLocaleConverter(true);
@@ -94,6 +87,7 @@ public class FloatLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale) constructor
      */
+    @Test
     public void testConstructor_4() {
 
         converter = new FloatLocaleConverter(localizedLocale);
@@ -109,6 +103,7 @@ public class FloatLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, locPattern) constructor
      */
+    @Test
     public void testConstructor_5() {
 
         converter = new FloatLocaleConverter(localizedLocale, true);
@@ -124,6 +119,7 @@ public class FloatLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, pattern) constructor
      */
+    @Test
     public void testConstructor_6() {
 
         converter = new FloatLocaleConverter(localizedLocale, defaultDecimalPattern);
@@ -139,6 +135,7 @@ public class FloatLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, pattern, locPattern) constructor
      */
+    @Test
     public void testConstructor_7() {
 
         converter = new FloatLocaleConverter(localizedLocale, localizedDecimalPattern, true);
@@ -154,6 +151,7 @@ public class FloatLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue) constructor
      */
+    @Test
     public void testConstructor_8() {
 
         converter = new FloatLocaleConverter(defaultValue);
@@ -169,6 +167,7 @@ public class FloatLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue, locPattern) constructor
      */
+    @Test
     public void testConstructor_9() {
 
         converter = new FloatLocaleConverter(defaultValue, true);
@@ -184,6 +183,7 @@ public class FloatLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue, locale, pattern, localizedPattern) constructor
      */
+    @Test
     public void testConstructorMain() {
 
         converter = new FloatLocaleConverter(defaultValue,
@@ -235,17 +235,18 @@ public class FloatLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Float limits
      */
+    @Test
     public void testFloatLimits() {
 
         converter = new FloatLocaleConverter(defaultLocale, defaultDecimalPattern);
         final DecimalFormat fmt = new DecimalFormat("#.#############################################################");
 
         assertEquals(Float.valueOf((float) -0.12), converter.convert("-0.12"));
-        assertEquals("Positive Float.MAX_VALUE", Float.valueOf(Float.MAX_VALUE), converter.convert(fmt.format(Float.MAX_VALUE)));
-        assertEquals("Positive Float.MIN_VALUE", Float.valueOf(Float.MIN_VALUE), converter.convert(fmt.format(Float.MIN_VALUE)));
+        assertEquals(Float.valueOf(Float.MAX_VALUE), converter.convert(fmt.format(Float.MAX_VALUE)), "Positive Float.MAX_VALUE");
+        assertEquals(Float.valueOf(Float.MIN_VALUE), converter.convert(fmt.format(Float.MIN_VALUE)), "Positive Float.MIN_VALUE");
 
-        assertEquals("Negative Float.MAX_VALUE", Float.valueOf(Float.MAX_VALUE * -1), converter.convert(fmt.format(Float.MAX_VALUE * -1)));
-        assertEquals("Negative Float.MIN_VALUE", Float.valueOf(Float.MIN_VALUE * -1), converter.convert(fmt.format(Float.MIN_VALUE * -1)));
+        assertEquals(Float.valueOf(Float.MAX_VALUE * -1), converter.convert(fmt.format(Float.MAX_VALUE * -1)), "Negative Float.MAX_VALUE");
+        assertEquals(Float.valueOf(Float.MIN_VALUE * -1), converter.convert(fmt.format(Float.MIN_VALUE * -1)), "Negative Float.MIN_VALUE");
 
         try {
             converter.convert(fmt.format((double)Float.MAX_VALUE * (double)10));
@@ -277,6 +278,7 @@ public class FloatLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test parsing zero - see BEANUTILS-351
      */
+    @Test
     public void testParseZero() {
         try {
             final Object result = LocaleConvertUtils.convert("0", Float.class, Locale.US, null);

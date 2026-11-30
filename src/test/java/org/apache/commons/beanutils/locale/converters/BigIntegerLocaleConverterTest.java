@@ -17,9 +17,13 @@
 
 package org.apache.commons.beanutils.locale.converters;
 
+import static org.junit.jupiter.api.Assertions.fail;
+
 import java.math.BigInteger;
 
 import org.apache.commons.beanutils.ConversionException;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test Case for the BigIntegerLocaleConverter class.
@@ -28,29 +32,15 @@ import org.apache.commons.beanutils.ConversionException;
 
 public class BigIntegerLocaleConverterTest extends BaseLocaleConverterTest {
 
-    public BigIntegerLocaleConverterTest(final String name) {
-        super(name);
-    }
-
     /**
      * Set up instance variables required by this test case.
      */
-    @Override
+    @BeforeEach
     public void setUp() throws Exception {
-
-        super.setUp();
 
         defaultValue  = new BigInteger("999");
         expectedValue = new BigInteger(expectedIntegerValue);
 
-    }
-
-    /**
-     * Tear down instance variables required by this test case.
-     */
-    @Override
-    public void tearDown() {
-        super.tearDown();
     }
 
     /**
@@ -59,6 +49,7 @@ public class BigIntegerLocaleConverterTest extends BaseLocaleConverterTest {
      * Uses the default locale, no default value
      *
      */
+    @Test
     public void testConstructor_2() {
 
         converter = new BigIntegerLocaleConverter();
@@ -77,6 +68,7 @@ public class BigIntegerLocaleConverterTest extends BaseLocaleConverterTest {
      * Uses the default locale, no default value
      *
      */
+    @Test
     public void testConstructor_3() {
 
         converter = new BigIntegerLocaleConverter(true);
@@ -92,6 +84,7 @@ public class BigIntegerLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale) constructor
      */
+    @Test
     public void testConstructor_4() {
 
         converter = new BigIntegerLocaleConverter(localizedLocale);
@@ -107,6 +100,7 @@ public class BigIntegerLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, locPattern) constructor
      */
+    @Test
     public void testConstructor_5() {
 
         converter = new BigIntegerLocaleConverter(localizedLocale, true);
@@ -122,6 +116,7 @@ public class BigIntegerLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, pattern) constructor
      */
+    @Test
     public void testConstructor_6() {
 
         converter = new BigIntegerLocaleConverter(localizedLocale, defaultIntegerPattern);
@@ -137,6 +132,7 @@ public class BigIntegerLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, pattern, locPattern) constructor
      */
+    @Test
     public void testConstructor_7() {
 
         converter = new BigIntegerLocaleConverter(localizedLocale, localizedIntegerPattern, true);
@@ -152,6 +148,7 @@ public class BigIntegerLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue) constructor
      */
+    @Test
     public void testConstructor_8() {
 
         converter = new BigIntegerLocaleConverter(defaultValue);
@@ -167,6 +164,7 @@ public class BigIntegerLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue, locPattern) constructor
      */
+    @Test
     public void testConstructor_9() {
 
         converter = new BigIntegerLocaleConverter(defaultValue, true);
@@ -182,6 +180,7 @@ public class BigIntegerLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue, locale, pattern, localizedPattern) constructor
      */
+    @Test
     public void testConstructorMain() {
 
         converter = new BigIntegerLocaleConverter(defaultValue,
@@ -232,6 +231,7 @@ public class BigIntegerLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test that a value beyond {@code long} range keeps its full magnitude instead of being clamped to {@code Long.MAX_VALUE}.
      */
+    @Test
     public void testConvertLargeValueKeepsMagnitude() {
         converter = new BigIntegerLocaleConverter();
         convertValueNoPattern(converter, "9999999999999999999", new BigInteger("9999999999999999999"));
@@ -242,6 +242,7 @@ public class BigIntegerLocaleConverterTest extends BaseLocaleConverterTest {
      * Tries to convert to an unsupported type. This tests behavior of the base
      * class. All locale converters should react in the same way.
      */
+    @Test
     public void testUnsupportedType() {
         converter = new BigIntegerLocaleConverter();
         try {
