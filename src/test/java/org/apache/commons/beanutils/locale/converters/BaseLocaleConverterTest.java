@@ -17,11 +17,15 @@
 
 package org.apache.commons.beanutils.locale.converters;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.fail;
+
 import java.util.Locale;
 
 import org.apache.commons.beanutils.locale.BaseLocaleConverter;
-
-import junit.framework.TestCase;
+import org.apache.commons.beanutils.locale.IsolatedLocaleBeanUtils;
+import org.junit.jupiter.api.BeforeEach;
 
 /**
  * Base Test Case for the DecimalLocaleConverter classes. This class doesn't
@@ -30,10 +34,8 @@ import junit.framework.TestCase;
  *
  */
 
-public class BaseLocaleConverterTest extends TestCase {
-
-    // Original Default Locale
-    protected Locale origLocale;
+@IsolatedLocaleBeanUtils("en-US")
+public abstract class BaseLocaleConverterTest {
 
     // Converter
     protected BaseLocaleConverter converter;
@@ -58,10 +60,6 @@ public class BaseLocaleConverterTest extends TestCase {
     // Expected values
     protected String expectedDecimalValue;
     protected String expectedIntegerValue;
-
-    public BaseLocaleConverterTest(final String name) {
-        super(name);
-    }
 
     /**
      * Test Converting an invalid value.
@@ -88,7 +86,7 @@ public class BaseLocaleConverterTest extends TestCase {
         }
 
         if (expectedValue != null) {
-            assertEquals("Check invalid conversion is default " + msgId, expectedValue, result);
+            assertEquals(expectedValue, result, "Check invalid conversion is default " + msgId);
         }
 
     }
@@ -113,9 +111,9 @@ public class BaseLocaleConverterTest extends TestCase {
         }
 
         if (expectedValue == null) {
-            assertNull("Check null conversion is null " + msgId + " result="+result, result);
+            assertNull(result, "Check null conversion is null " + msgId + " result="+result);
         } else {
-            assertEquals("Check null conversion is default " + msgId, expectedValue, result);
+            assertEquals(expectedValue, result, "Check null conversion is default " + msgId);
         }
 
     }
@@ -138,7 +136,7 @@ public class BaseLocaleConverterTest extends TestCase {
         } catch (final Exception e) {
             fail("No Pattern conversion threw " + msgId + " threw " + e);
         }
-        assertEquals("Check conversion value without pattern " + msgId, expectedValue, result);
+        assertEquals(expectedValue, result, "Check conversion value without pattern " + msgId);
 
     }
 
@@ -160,7 +158,7 @@ public class BaseLocaleConverterTest extends TestCase {
         } catch (final Exception e) {
             fail("Type  conversion threw " + msgId + " threw " + e);
         }
-        assertEquals("Check conversion value to type " + msgId, expectedValue, result);
+        assertEquals(expectedValue, result, "Check conversion value to type " + msgId);
 
     }
 
@@ -182,15 +180,15 @@ public class BaseLocaleConverterTest extends TestCase {
         } catch (final Exception e) {
             fail("Pattern conversion threw " + msgId + " threw " + e);
         }
-        assertEquals("Check conversion value with pattern " + msgId, expectedValue, result);
+        assertEquals(expectedValue, result, "Check conversion value with pattern " + msgId);
 
     }
 
     /**
      * Set up instance variables required by this test case.
      */
-    @Override
-    public void setUp() throws Exception {
+    @BeforeEach
+    public void setUpLocaleConverter() {
 
         // Default Locale (Use US)
         defaultLocale           = Locale.US;
@@ -210,50 +208,13 @@ public class BaseLocaleConverterTest extends TestCase {
         expectedDecimalValue    = "1234.56";
         expectedIntegerValue    = "1234";
 
-        // Reset default to the one specified
-        origLocale = Locale.getDefault();
-
         // Initialize
         converter = null;
         result = null;
         defaultValue = null;
         expectedValue= null;
 
-        if (defaultLocale.equals(origLocale)) {
-            origLocale = null;
-        } else {
-            // System.out.println("Changing default locale from " + origLocale + " to " + defaultLocale);
-            Locale.setDefault(defaultLocale);
-        }
-
     }
 
-    /**
-     * Tear down instance variables required by this test case.
-     */
-    @Override
-    public void tearDown() {
-
-        converter = null;
-        result = null;
-        defaultValue = null;
-        expectedValue= null;
-
-        // Set the Default Locale back to the original value
-        if (origLocale != null) {
-            // System.out.println("Restoring default locale to " + origLocale);
-            Locale.setDefault(origLocale);
-        }
-
-    }
-
-    /**
-     * This class isn't intended to perform any real tests; it just provides
-     * methods for the real test cases to inherit. However junit complains
-     * if a class named ..TestCase contains no test methods, so here we
-     * define a dummy one to keep it happy.
-     */
-    public void testNothing() {
-    }
 }
 

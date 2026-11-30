@@ -17,6 +17,9 @@
 
 package org.apache.commons.beanutils.locale.converters;
 
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 /**
  * Test Case for the ByteLocaleConverter class.
  *
@@ -24,17 +27,11 @@ package org.apache.commons.beanutils.locale.converters;
 
 public class ByteLocaleConverterTest extends BaseLocaleConverterTest {
 
-    public ByteLocaleConverterTest(final String name) {
-        super(name);
-    }
-
     /**
      * Set up instance variables required by this test case.
      */
-    @Override
+    @BeforeEach
     public void setUp() throws Exception {
-
-        super.setUp();
 
         defaultIntegerPattern   = "#,###";
         defaultIntegerValue     = ",123";
@@ -52,19 +49,12 @@ public class ByteLocaleConverterTest extends BaseLocaleConverterTest {
     }
 
     /**
-     * Tear down instance variables required by this test case.
-     */
-    @Override
-    public void tearDown() {
-        super.tearDown();
-    }
-
-    /**
      * Test Converter() constructor
      *
      * Uses the default locale, no default value
      *
      */
+    @Test
     public void testConstructor_2() {
 
         converter = new ByteLocaleConverter();
@@ -83,6 +73,7 @@ public class ByteLocaleConverterTest extends BaseLocaleConverterTest {
      * Uses the default locale, no default value
      *
      */
+    @Test
     public void testConstructor_3() {
 
         converter = new ByteLocaleConverter(true);
@@ -98,6 +89,7 @@ public class ByteLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale) constructor
      */
+    @Test
     public void testConstructor_4() {
 
         converter = new ByteLocaleConverter(localizedLocale);
@@ -113,6 +105,7 @@ public class ByteLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, locPattern) constructor
      */
+    @Test
     public void testConstructor_5() {
 
         converter = new ByteLocaleConverter(localizedLocale, true);
@@ -128,6 +121,7 @@ public class ByteLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, pattern) constructor
      */
+    @Test
     public void testConstructor_6() {
 
         converter = new ByteLocaleConverter(localizedLocale, defaultIntegerPattern);
@@ -143,6 +137,7 @@ public class ByteLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, pattern, locPattern) constructor
      */
+    @Test
     public void testConstructor_7() {
 
         converter = new ByteLocaleConverter(localizedLocale, localizedIntegerPattern, true);
@@ -158,6 +153,7 @@ public class ByteLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue) constructor
      */
+    @Test
     public void testConstructor_8() {
 
         converter = new ByteLocaleConverter(defaultValue);
@@ -173,6 +169,7 @@ public class ByteLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue, locPattern) constructor
      */
+    @Test
     public void testConstructor_9() {
 
         converter = new ByteLocaleConverter(defaultValue, true);
@@ -188,6 +185,7 @@ public class ByteLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue, locale, pattern, localizedPattern) constructor
      */
+    @Test
     public void testConstructorMain() {
 
         converter = new ByteLocaleConverter(defaultValue,

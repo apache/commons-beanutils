@@ -114,6 +114,11 @@
       <scope>test</scope>
     </dependency>
     <dependency>
+      <groupId>org.junit.platform</groupId>
+      <artifactId>junit-platform-testkit</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
       <groupId>org.junit-pioneer</groupId>
       <artifactId>junit-pioneer</artifactId>
       <scope>test</scope>
@@ -126,7 +131,8 @@
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-surefire-plugin</artifactId>
             <configuration>
-              <forkMode>pertest</forkMode>
+              <forkCount>1</forkCount>
+              <reuseForks>true</reuseForks>
               <!-- limit memory size see BEANUTILS-291 -->
               <argLine>${surefire.argLine}</argLine>
               <includes>

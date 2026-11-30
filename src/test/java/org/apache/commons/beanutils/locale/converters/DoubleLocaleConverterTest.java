@@ -17,36 +17,29 @@
 
 package org.apache.commons.beanutils.locale.converters;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 /**
  * Test Case for the DoubleLocaleConverter class.
  */
 public class DoubleLocaleConverterTest extends BaseLocaleConverterTest {
 
-    public DoubleLocaleConverterTest(final String name) {
-        super(name);
-    }
-
     /**
      * Set up instance variables required by this test case.
      */
-    @Override
+    @BeforeEach
     public void setUp() throws Exception {
-        super.setUp();
         defaultValue = Double.valueOf("9.99");
         expectedValue = Double.valueOf(expectedDecimalValue);
     }
 
     /**
-     * Tear down instance variables required by this test case.
-     */
-    @Override
-    public void tearDown() {
-        super.tearDown();
-    }
-
-    /**
      * Test Converter() constructor Uses the default locale, no default value
      */
+    @Test
     public void testConstructor_2() {
         converter = new DoubleLocaleConverter();
         // Perform Tests
@@ -59,6 +52,7 @@ public class DoubleLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(locPattern) constructor Uses the default locale, no default value
      */
+    @Test
     public void testConstructor_3() {
         converter = new DoubleLocaleConverter(true);
         // Perform Tests
@@ -71,6 +65,7 @@ public class DoubleLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale) constructor
      */
+    @Test
     public void testConstructor_4() {
         converter = new DoubleLocaleConverter(localizedLocale);
         // Perform Tests
@@ -83,6 +78,7 @@ public class DoubleLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, locPattern) constructor
      */
+    @Test
     public void testConstructor_5() {
         converter = new DoubleLocaleConverter(localizedLocale, true);
         // Perform Tests
@@ -95,6 +91,7 @@ public class DoubleLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, pattern) constructor
      */
+    @Test
     public void testConstructor_6() {
         converter = new DoubleLocaleConverter(localizedLocale, defaultDecimalPattern);
         // Perform Tests
@@ -107,6 +104,7 @@ public class DoubleLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, pattern, locPattern) constructor
      */
+    @Test
     public void testConstructor_7() {
         converter = new DoubleLocaleConverter(localizedLocale, localizedDecimalPattern, true);
         // Perform Tests
@@ -119,6 +117,7 @@ public class DoubleLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue) constructor
      */
+    @Test
     public void testConstructor_8() {
         converter = new DoubleLocaleConverter(defaultValue);
         // Perform Tests
@@ -131,6 +130,7 @@ public class DoubleLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue, locPattern) constructor
      */
+    @Test
     public void testConstructor_9() {
         converter = new DoubleLocaleConverter(defaultValue, true);
         // Perform Tests
@@ -143,6 +143,7 @@ public class DoubleLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue, locale, pattern, localizedPattern) constructor
      */
+    @Test
     public void testConstructorMain() {
         converter = new DoubleLocaleConverter(defaultValue, localizedLocale, localizedDecimalPattern, true);
         convertValueNoPattern(converter, "(A)", localizedDecimalValue, expectedValue);
@@ -180,6 +181,7 @@ public class DoubleLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Passing a non-Double Number directly (e.g. Integer) must return a Double, not fail the conversion.
      */
+    @Test
     public void testConvertFromNonDoubleNumber() {
         converter = new DoubleLocaleConverter();
         assertEquals(Double.valueOf(42.0), converter.convert(Double.class, Integer.valueOf(42), null));

@@ -17,6 +17,9 @@
 
 package org.apache.commons.beanutils.locale.converters;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
+
 import java.text.DateFormatSymbols;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -26,6 +29,8 @@ import java.util.Locale;
 import org.apache.commons.beanutils.ConversionException;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test Case for the DateLocaleConverter class.
@@ -46,17 +51,11 @@ public class DateLocaleConverterTest extends BaseLocaleConverterTest {
 
     protected boolean validLocalDateSymbols;
 
-    public DateLocaleConverterTest(final String name) {
-        super(name);
-    }
-
     /**
      * Set up instance variables required by this test case.
      */
-    @Override
+    @BeforeEach
     public void setUp() throws Exception {
-
-        super.setUp();
 
         final String version = System.getProperty("java.specification.version");
         log.debug("JDK Version "+version);
@@ -78,7 +77,7 @@ public class DateLocaleConverterTest extends BaseLocaleConverterTest {
         // Use German Locale
 //        localizedLocale         = Locale.GERMAN;  // doesn't work for dates
 //        localizedLocale         = Locale.GERMANY; // doesn't work for dates
-        localizedLocale         = new Locale("de", "AT"); // Austria/German works
+        localizedLocale         = Locale.forLanguageTag("de-AT"); // Austria/German works
         localizedDatePattern    = "t MMMM uuuu";
         localizedDateValue      = "1 Oktober 2004";
         localizedShortDateValue = "01.10.04";
@@ -99,21 +98,14 @@ public class DateLocaleConverterTest extends BaseLocaleConverterTest {
     }
 
     /**
-     * Tear down instance variables required by this test case.
-     */
-    @Override
-    public void tearDown() {
-        super.tearDown();
-    }
-
-    /**
      * Test Calendar
      */
+    @Test
     public void testCalendarObject() {
         converter = new DateLocaleConverter(defaultLocale);
         final Calendar calendar = Calendar.getInstance();
         calendar.setTime((java.util.Date)expectedValue);
-        assertEquals("java.util.Calendar", expectedValue, converter.convert(calendar));
+        assertEquals(expectedValue, converter.convert(calendar), "java.util.Calendar");
     }
 
     /**
@@ -122,6 +114,7 @@ public class DateLocaleConverterTest extends BaseLocaleConverterTest {
      * Uses the default locale, no default value
      *
      */
+    @Test
     public void testConstructor_2() {
 
         converter = new DateLocaleConverter();
@@ -140,6 +133,7 @@ public class DateLocaleConverterTest extends BaseLocaleConverterTest {
      * Uses the default locale, no default value
      *
      */
+    @Test
     public void testConstructor_3() {
 
         converter = new DateLocaleConverter(true);
@@ -155,6 +149,7 @@ public class DateLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale) constructor
      */
+    @Test
     public void testConstructor_4() {
 
         converter = new DateLocaleConverter(localizedLocale);
@@ -170,6 +165,7 @@ public class DateLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, locPattern) constructor
      */
+    @Test
     public void testConstructor_5() {
 
         // Skip this test if no valid symbols for the locale
@@ -191,6 +187,7 @@ public class DateLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, pattern) constructor
      */
+    @Test
     public void testConstructor_6() {
 
         converter = new DateLocaleConverter(localizedLocale, defaultDatePattern);
@@ -206,6 +203,7 @@ public class DateLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(Locale, pattern, locPattern) constructor
      */
+    @Test
     public void testConstructor_7() {
 
         // Skip this test if no valid symbols for the locale
@@ -227,6 +225,7 @@ public class DateLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue) constructor
      */
+    @Test
     public void testConstructor_8() {
 
         converter = new DateLocaleConverter(defaultValue);
@@ -242,6 +241,7 @@ public class DateLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue, locPattern) constructor
      */
+    @Test
     public void testConstructor_9() {
 
         converter = new DateLocaleConverter(defaultValue, true);
@@ -257,6 +257,7 @@ public class DateLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test Converter(defaultValue, locale, pattern, localizedPattern) constructor
      */
+    @Test
     public void testConstructorMain() {
 
         // Skip this test if no valid symbols for the locale
@@ -305,14 +306,16 @@ public class DateLocaleConverterTest extends BaseLocaleConverterTest {
     /**
      * Test java.util.Date
      */
+    @Test
     public void testDateObject() {
         converter = new DateLocaleConverter(defaultLocale);
-        assertEquals("java.util.Date", expectedValue, converter.convert(expectedValue));
+        assertEquals(expectedValue, converter.convert(expectedValue), "java.util.Date");
     }
 
     /**
      * Test invalid date
      */
+    @Test
     public void testInvalidDate() {
 
         converter = new DateLocaleConverter(defaultLocale);
@@ -320,17 +323,18 @@ public class DateLocaleConverterTest extends BaseLocaleConverterTest {
         try {
             converter.convert("01/10/2004", "dd-MM-yyyy");
         } catch (final ConversionException e) {
-            assertEquals("Parse Error", "Error parsing date '01/10/2004' at position=2", e.getMessage());
+            assertEquals("Error parsing date '01/10/2004' at position=2", e.getMessage(), "Parse Error");
         }
 
         try {
             converter.convert("01-10-2004X", "dd-MM-yyyy");
         } catch (final ConversionException e) {
-            assertEquals("Parse Length", "Date '01-10-2004X' contains unparsed characters from position=10", e.getMessage());
+            assertEquals("Date '01-10-2004X' contains unparsed characters from position=10", e.getMessage(), "Parse Length");
         }
 
     }
 
+    @Test
     public void testSetLenient() {
         // make sure that date format works as expected
         final SimpleDateFormat dateFormat = new SimpleDateFormat("MMM dd, yyyy", Locale.UK);
@@ -379,7 +383,7 @@ public class DateLocaleConverterTest extends BaseLocaleConverterTest {
 
         // test with no leniency
         converter.setLenient(false);
-        assertEquals("Set lenient failed", converter.isLenient(), false);
+        assertEquals(converter.isLenient(), false, "Set lenient failed");
 
         try {
 
@@ -392,7 +396,7 @@ public class DateLocaleConverterTest extends BaseLocaleConverterTest {
         try {
 
             converter.convert("Feb 31, 2001");
-            assertEquals("Set lenient failed", converter.isLenient(), false);
+            assertEquals(converter.isLenient(), false, "Set lenient failed");
             fail("Parsed illegal date (2)");
 
         } catch (final ConversionException e) {
@@ -401,7 +405,7 @@ public class DateLocaleConverterTest extends BaseLocaleConverterTest {
 
         // test with leniency
         converter.setLenient(true);
-        assertEquals("Set lenient failed", converter.isLenient(), true);
+        assertEquals(converter.isLenient(), true, "Set lenient failed");
 
         try {
 
