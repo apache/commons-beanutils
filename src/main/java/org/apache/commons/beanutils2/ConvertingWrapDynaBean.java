@@ -44,15 +44,19 @@ public class ConvertingWrapDynaBean extends WrapDynaBean {
     }
 
     /**
-     * Sets the value of the property with the specified name performing any type conversions if necessary. So this method can accept String values for
+     * Sets the value of the simple property with the specified name performing any type conversions if necessary. So this method can accept String values for
      * primitive numeric data types for example.
      *
      * @param name  Name of the property whose value is to be set
      * @param value Value to which this property is to be set
+     * @throws IllegalArgumentException if there is no property of the specified name
      * @throws IllegalArgumentException if there are any problems copying the property.
      */
     @Override
     public void set(final String name, final Object value) {
+        // BeanUtils.copyProperty resolves nested, indexed and mapped expressions against the wrapped instance, so a
+        // name that is not a simple property of this DynaClass has to be rejected before it is handed over.
+        getDynaProperty(name);
         try {
             BeanUtils.copyProperty(instance, name, value);
         } catch (final InvocationTargetException ite) {
