@@ -71,6 +71,40 @@ class LazyDynaMapTest {
     }
 
     /**
+     * Test adding a property whose initial value is null
+     */
+    @Test
+    void testAddPropertyWithNullValue() {
+
+        // Neither property has a non-null initial value
+        dynaMap.add(testProperty, String.class);
+        dynaMap.add(testPropertyA);
+
+        assertNotNull(dynaMap.getDynaProperty(testProperty), "Check typed Property exists");
+        assertNotNull(dynaMap.getDynaProperty(testPropertyA), "Check untyped Property exists");
+        assertEquals(2, dynaMap.getDynaProperties().length, "Check DynaClass property count");
+    }
+
+    /**
+     * Test Setting a property declared up front when MutableDynaClass is set to restricted
+     */
+    @Test
+    void testDeclaredPropertyRestricted() {
+
+        final DynaProperty[] properties = { new DynaProperty(testProperty, String.class) };
+        final LazyDynaMap declared = new LazyDynaMap("TestBean", properties);
+        declared.setReturnNull(true);
+        declared.setRestricted(true);
+
+        assertEquals(1, declared.getDynaProperties().length, "Check DynaClass property count");
+        assertNotNull(declared.getDynaProperty(testProperty), "Check declared Property exists");
+
+        // Set the declared property - should succeed even though the MutableDynaClass is restricted
+        declared.set(testProperty, testString1);
+        assertEquals(testString1, declared.get(testProperty), "Check declared Value is correct");
+    }
+
+    /**
      * General Tests
      */
     @Test

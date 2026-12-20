@@ -174,8 +174,11 @@ public class LazyDynaMap extends LazyDynaBean implements MutableDynaClass {
         if (isRestricted()) {
             throw new IllegalStateException("DynaClass is currently restricted. No new properties can be added.");
         }
-        // Check if the property already exists
-        values.computeIfAbsent(name, k -> type == null ? null : createProperty(name, type));
+        // Check if the property already exists. A declared property whose initial value is null must still
+        // be recorded, so computeIfAbsent cannot be used here: it discards a null mapping function result.
+        if (!values.containsKey(name)) {
+            values.put(name, type == null ? null : createProperty(name, type));
+        }
     }
 
     /**
@@ -256,12 +259,12 @@ public class LazyDynaMap extends LazyDynaBean implements MutableDynaClass {
     @Override
     public DynaProperty getDynaProperty(final String name) {
         Objects.requireNonNull(name, "name");
-        final Object value = values.get(name);
-        // If it doesn't exist and returnNull is false
-        // create a new DynaProperty
-        if (value == null && isReturnNull()) {
+        // A property that exists but currently holds null is not a missing property, so test for the key
+        // rather than for a null value.
+        if (!values.containsKey(name) && isReturnNull()) {
             return null;
         }
+        final Object value = values.get(name);
         if (value == null) {
             return new DynaProperty(name);
         }
