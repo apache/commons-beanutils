@@ -17,6 +17,7 @@
 
 package org.apache.commons.beanutils2;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -141,6 +142,33 @@ class ConvertUtilsTest {
         ConvertUtils.deregister(Boolean.TYPE);
         assertNull(ConvertUtils.lookup(Boolean.TYPE), "Converter should be null");
 
+    }
+
+    /**
+     * Tests that an array of a concrete enum class is converted by the converter registered for {@code Enum[]}.
+     */
+    @Test
+    void testEnumArrayConversion() {
+        final Object value = ConvertUtils.convert("A,C", TestEnum[].class);
+        assertInstanceOf(TestEnum[].class, value);
+        assertArrayEquals(new TestEnum[] { TestEnum.A, TestEnum.C }, (TestEnum[]) value);
+    }
+
+    /**
+     * Tests that a concrete enum class is converted by the converter registered for {@link Enum}.
+     */
+    @Test
+    void testEnumConversion() {
+        assertNotNull(ConvertUtils.lookup(TestEnum.class), "Converter for an enum class");
+        assertEquals(TestEnum.B, ConvertUtils.convert("B", TestEnum.class));
+    }
+
+    /**
+     * Tests that a value which is not a constant of the target enum is rejected rather than returned unconverted.
+     */
+    @Test
+    void testEnumConversionRejectsUnknownConstant() {
+        assertThrows(ConversionException.class, () -> ConvertUtils.convert("NOT_A_CONSTANT", TestEnum.class));
     }
 
     /**

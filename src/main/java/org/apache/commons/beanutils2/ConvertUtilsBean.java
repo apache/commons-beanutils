@@ -351,6 +351,27 @@ public class ConvertUtilsBean {
     }
 
     /**
+     * Gets the class an {@code enum} converter is registered under for the given target type, or {@code null} when the type is not an {@code enum} type.
+     * {@link EnumConverter} is registered for {@link Enum} and {@code Enum[]} only, and resolves the constant against whichever concrete {@code enum} class it
+     * is handed.
+     *
+     * @param type Target type of the conversion.
+     * @return {@link Enum}, {@code Enum[]} or {@code null}.
+     */
+    private static Class<?> enumRegistrationType(final Class<?> type) {
+        if (type == null) {
+            return null;
+        }
+        if (Enum.class.isAssignableFrom(type)) {
+            return Enum.class;
+        }
+        if (type.isArray() && Enum.class.isAssignableFrom(type.getComponentType())) {
+            return Enum[].class;
+        }
+        return null;
+    }
+
+    /**
      * Looks up and return any registered {@link Converter} for the specified source and destination class; if there is no registered Converter, return
      * {@code null}.
      *
@@ -394,6 +415,10 @@ public class ConvertUtilsBean {
 
     /**
      * Looks up and return any registered {@link Converter} for the specified destination class; if there is no registered Converter, return {@code null}.
+     * <p>
+     * A concrete {@code enum} class, or an array of one, resolves to the converter registered for {@link Enum} or {@code Enum[]}, since a converter cannot be
+     * registered for every {@code enum} class an application declares.
+     * </p>
      *
      * @param <T>   The converter type.
      * @param clazz Class for which to return a registered Converter
@@ -401,7 +426,12 @@ public class ConvertUtilsBean {
      */
     @SuppressWarnings("unchecked")
     public <T> Converter<T> lookup(final Class<T> clazz) {
-        return (Converter<T>) converters.get(clazz);
+        final Converter<T> converter = (Converter<T>) converters.get(clazz);
+        if (converter != null) {
+            return converter;
+        }
+        final Class<?> enumType = enumRegistrationType(clazz);
+        return enumType == null ? null : (Converter<T>) converters.get(enumType);
     }
 
     /**
