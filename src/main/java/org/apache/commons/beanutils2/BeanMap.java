@@ -111,11 +111,11 @@ public class BeanMap extends AbstractMap<String, Object> implements Cloneable {
 
     private transient Object bean;
 
-    private final transient HashMap<String, Method> readMethods = new HashMap<>();
+    private transient HashMap<String, Method> readMethods = new HashMap<>();
 
-    private final transient HashMap<String, Method> writeMethods = new HashMap<>();
+    private transient HashMap<String, Method> writeMethods = new HashMap<>();
 
-    private final transient HashMap<String, Class<?>> types = new HashMap<>();
+    private transient HashMap<String, Class<?>> types = new HashMap<>();
 
     /**
      * Constructs a new empty {@code BeanMap}.
@@ -172,6 +172,9 @@ public class BeanMap extends AbstractMap<String, Object> implements Cloneable {
     @Override
     public Object clone() throws CloneNotSupportedException {
         final BeanMap newMap = (BeanMap) super.clone();
+        newMap.readMethods = new HashMap<>();
+        newMap.writeMethods = new HashMap<>();
+        newMap.types = new HashMap<>();
         if (bean == null) {
             // no bean, just an empty bean map at the moment. return a newly
             // cloned and empty bean map.
