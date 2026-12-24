@@ -280,6 +280,13 @@ class BeanMapTest extends AbstractMapTest<BeanMap, String, Object> {
             for (final Object key : keys) {
                 assertTrue(map2.containsKey(key), "Cloned BeanMap should contain the same keys");
             }
+
+            // Mutating the clone's bean must not corrupt the original map's property metadata
+            map2.setBean(null);
+            assertEquals(0, map2.size());
+            for (final Object key : keys) {
+                assertTrue(map.containsKey(key), "Original BeanMap should retain keys after clone.setBean(null)");
+            }
         } catch (final CloneNotSupportedException exception) {
             fail("BeanMap.clone() should not throw a CloneNotSupportedException when clone should succeed.");
         }
