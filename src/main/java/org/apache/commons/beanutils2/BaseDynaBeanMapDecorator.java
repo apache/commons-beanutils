@@ -86,7 +86,7 @@ public abstract class BaseDynaBeanMapDecorator<K> implements Map<K, Object> {
 
         @Override
         public int hashCode() {
-            return Objects.hash(key, value);
+            return Objects.hashCode(key) ^ Objects.hashCode(value);
         }
 
         @Override
