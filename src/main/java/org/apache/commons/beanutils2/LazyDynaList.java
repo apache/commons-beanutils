@@ -435,6 +435,7 @@ public class LazyDynaList extends ArrayList<Object> {
             if (WrapDynaBean.class.isAssignableFrom(elementDynaBeanType)) {
                 this.elementType = ((WrapDynaBean) dynaBean).getInstance().getClass();
                 this.wrapDynaClass = (WrapDynaClass) elementDynaClass;
+                this.elementDynaClass = null;
             } else {
                 if (LazyDynaMap.class.isAssignableFrom(elementDynaBeanType)) {
                     this.elementType = ((LazyDynaMap) dynaBean).getMap().getClass();
@@ -442,6 +443,7 @@ public class LazyDynaList extends ArrayList<Object> {
                     this.elementType = dynaBean.getClass();
                 }
                 this.elementDynaClass = elementDynaClass;
+                this.wrapDynaClass = null;
             }
         } catch (final Exception e) {
             throw new IllegalArgumentException("Error creating DynaBean from " + elementDynaClass.getClass().getName() + " - " + e);
@@ -478,12 +480,15 @@ public class LazyDynaList extends ArrayList<Object> {
         if (Map.class.isAssignableFrom(elementType)) {
             dynaBean = createDynaBeanForMapProperty(object);
             this.elementDynaClass = dynaBean.getDynaClass();
+            this.wrapDynaClass = null;
         } else if (DynaBean.class.isAssignableFrom(elementType)) {
             dynaBean = (DynaBean) object;
             this.elementDynaClass = dynaBean.getDynaClass();
+            this.wrapDynaClass = null;
         } else {
             dynaBean = new WrapDynaBean(object);
             this.wrapDynaClass = (WrapDynaClass) dynaBean.getDynaClass();
+            this.elementDynaClass = null;
         }
 
         this.elementDynaBeanType = dynaBean.getClass();

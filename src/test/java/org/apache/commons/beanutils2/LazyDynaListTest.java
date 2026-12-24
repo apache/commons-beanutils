@@ -132,6 +132,27 @@ class LazyDynaListTest {
     }
 
     /**
+     * Test switching element type on an empty list clears stale DynaClass fields.
+     */
+    @Test
+    void testResetElementTypeOnEmptyList() {
+        final LazyDynaList list = new LazyDynaList();
+        list.setElementType(java.util.HashMap.class);
+        list.setElementType(TestBean.class);
+        final Object element = list.get(0);
+        assertNotNull(element);
+        assertEquals(WrapDynaBean.class, element.getClass());
+        assertEquals(TestBean.class, ((WrapDynaBean) element).getInstance().getClass());
+
+        final LazyDynaList list2 = new LazyDynaList();
+        list2.setElementDynaClass(new LazyDynaMap().getDynaClass());
+        list2.setElementDynaClass(WrapDynaClass.createDynaClass(TestBean.class));
+        final Object element2 = list2.get(0);
+        assertNotNull(element2);
+        assertEquals(WrapDynaBean.class, element2.getClass());
+    }
+
+    /**
      * Test Map Create
      */
     private String findStringProperty(final DynaClass dynaClass) {
