@@ -171,6 +171,15 @@ class DynaBeanMapDecoratorTest {
             final String name = properties[j].getName();
             assertTrue(namesList.contains(name), "Check property[" + j + "]");
         }
+
+        // Map.Entry hashCode() contract: Objects.hashCode(key) ^ Objects.hashCode(value)
+        final Map.Entry<String, Object> expectedEntry = new java.util.AbstractMap.SimpleEntry<>(stringProp.getName(), stringVal);
+        assertTrue(set.contains(expectedEntry), "entrySet should contain equal SimpleEntry");
+        for (final Entry<String, Object> entry : set) {
+            if (stringProp.getName().equals(entry.getKey())) {
+                assertEquals(expectedEntry.hashCode(), entry.hashCode(), "Map.Entry hashCode contract");
+            }
+        }
     }
 
     /**
