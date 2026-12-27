@@ -147,11 +147,11 @@ public class BeanUtilsBean {
      * Constructs an instance using given conversion instances and new {@link PropertyUtilsBean} instance.
      * </p>
      *
-     * @param todoRemove use this {@code ConvertUtilsBean} to perform conversions from one object to another
+     * @param convertUtilsBean use this {@code ConvertUtilsBean} to perform conversions from one object to another
      * @since 1.8.0
      */
-    public BeanUtilsBean(final ConvertUtilsBean todoRemove) {
-        this(new ConvertUtilsBean(), new PropertyUtilsBean());
+    public BeanUtilsBean(final ConvertUtilsBean convertUtilsBean) {
+        this(convertUtilsBean, new PropertyUtilsBean());
     }
 
     /**
