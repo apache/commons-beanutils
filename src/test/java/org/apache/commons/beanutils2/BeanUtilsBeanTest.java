@@ -21,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -30,6 +31,7 @@ import java.util.Locale;
 import java.util.Map;
 
 import org.apache.commons.beanutils2.converters.ArrayConverter;
+import org.apache.commons.beanutils2.converters.BooleanConverter;
 import org.apache.commons.beanutils2.converters.DateConverter;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -172,6 +174,18 @@ class BeanUtilsBeanTest {
         for (int i = 0, size = values.length; i < size; i++) {
             assertEquals(values[i] + "", results[i], "Value " + i + " incorrectly converted ");
         }
+    }
+
+    @Test
+    void testConstructorUsesSuppliedConvertUtilsBean() throws Exception {
+        final ConvertUtilsBean convertUtils = new ConvertUtilsBean();
+        convertUtils.register(new BooleanConverter(new String[] { "oui" }, new String[] { "non" }), Boolean.TYPE);
+        final BeanUtilsBean beanUtils = new BeanUtilsBean(convertUtils);
+
+        bean.setBooleanProperty(false);
+        beanUtils.setProperty(bean, "booleanProperty", "oui");
+        assertTrue(bean.getBooleanProperty());
+        assertSame(convertUtils, beanUtils.getConvertUtils());
     }
 
     /**
