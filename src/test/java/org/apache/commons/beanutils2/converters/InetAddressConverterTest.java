@@ -20,6 +20,7 @@
 package org.apache.commons.beanutils2.converters;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.net.InetAddress;
@@ -44,6 +45,12 @@ class InetAddressConverterTest {
     }
 
     @Test
+    void testConvertingInetAddress() throws UnknownHostException {
+        final InetAddress expected = InetAddress.getByName("192.168.0.1");
+        assertSame(expected, converter.convert(InetAddress.class, expected));
+    }
+
+    @Test
     void testConvertingIpv4() throws UnknownHostException {
         final InetAddress expected = InetAddress.getByName("192.168.0.1");
         final InetAddress actual = converter.convert(InetAddress.class, "192.168.0.1");
@@ -62,6 +69,13 @@ class InetAddressConverterTest {
         final InetAddress expected = InetAddress.getByName("127.0.0.1");
         final InetAddress actual = converter.convert(InetAddress.class, "localhost");
         assertEquals(expected, actual);
+    }
+
+    @Test
+    void testDefaultValue() throws UnknownHostException {
+        final InetAddress defaultValue = InetAddress.getByName("192.168.0.1");
+        final InetAddressConverter defaultingConverter = new InetAddressConverter(defaultValue);
+        assertSame(defaultValue, defaultingConverter.convert(InetAddress.class, null));
     }
 
     @Test

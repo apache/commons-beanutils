@@ -56,6 +56,12 @@ public class InetAddressConverter extends AbstractConverter<InetAddress> {
     @Override
     protected <T> T convertToType(final Class<T> type, final Object value) throws Throwable {
         if (InetAddress.class.isAssignableFrom(type)) {
+            // InetAddress is abstract, so AbstractConverter never takes its "no conversion required" shortcut for an
+            // InetAddress value: the runtime class is always a subclass. Return such a value as-is, because its
+            // toString() renders as "host/literal" and is not something getByName(String) can resolve.
+            if (type.isInstance(value)) {
+                return type.cast(value);
+            }
             final String stringValue = toString(value);
 
             try {
